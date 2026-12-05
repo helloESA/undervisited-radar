@@ -250,7 +250,11 @@ def rank_snapshot(games, weights):
 
 
 def main():
-    if len(sys.argv) >= 3:
+    env_in = os.environ.get("MAKEFUN_INPUT_DIR")
+    env_out = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if env_in and env_out:
+        in_dir, out_dir = env_in, env_out
+    elif len(sys.argv) >= 3:
         in_dir, out_dir = sys.argv[1], sys.argv[2]
     elif os.path.isdir("/input"):
         in_dir, out_dir = "/input", "/output"
